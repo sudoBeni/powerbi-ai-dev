@@ -1,0 +1,28 @@
+table 'Dim Customer'
+	lineageTag: 2c3d4e5f-0001
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		sourceColumn: CustomerKey
+		lineageTag: 2c3d4e5f-0002
+
+	column 'Customer Name'
+		dataType: string
+		sourceColumn: CustomerName
+		lineageTag: 2c3d4e5f-0003
+
+	column Segment
+		dataType: string
+		sourceColumn: Segment
+		lineageTag: 2c3d4e5f-0004
+
+	partition 'Dim Customer' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    rpt_vw_DimCustomer = Source{[Schema="rpt",Item="vw_DimCustomer"]}[Data]
+				in
+				    rpt_vw_DimCustomer
+

@@ -1,0 +1,4 @@
+relationship a1b2c3d4-rel1
+	fromColumn: 'Fact Sales'.CustomerKey
+	toColumn: 'Dim Customer'.CustomerKey
+

@@ -1,0 +1,57 @@
+table 'Fact Sales'
+	lineageTag: 1b2c3d4e-0001
+
+	/// Invoiced amount excl. VAT and cancelled orders, in CHF.
+	measure 'Net Revenue' = SUM('Fact Sales'[NetAmountCHF])
+		formatString: #,0
+		lineageTag: 1b2c3d4e-0002
+
+	measure Orders = DISTINCTCOUNT('Fact Sales'[OrderId])
+		formatString: #,0
+		lineageTag: 1b2c3d4e-0003
+
+	measure 'Avg Order Value' = DIVIDE([Net Revenue], [Orders])
+		formatString: #,0.00
+		lineageTag: 1b2c3d4e-0004
+
+	measure 'Old Margin %' =
+			VAR cost = SUM('Fact Sales'[CostCHF])
+			RETURN DIVIDE([Net Revenue] - cost, [Net Revenue])
+		formatString: 0.0%
+		lineageTag: 1b2c3d4e-0005
+
+	column OrderId
+		dataType: string
+		sourceColumn: OrderId
+		lineageTag: 1b2c3d4e-0010
+
+	column OrderDate
+		dataType: dateTime
+		sourceColumn: OrderDate
+		lineageTag: 1b2c3d4e-0011
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		sourceColumn: CustomerKey
+		lineageTag: 1b2c3d4e-0012
+
+	column NetAmountCHF
+		dataType: decimal
+		sourceColumn: NetAmountCHF
+		lineageTag: 1b2c3d4e-0013
+
+	column CostCHF
+		dataType: decimal
+		sourceColumn: CostCHF
+		lineageTag: 1b2c3d4e-0014
+
+	partition 'Fact Sales' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(Server, Database),
+				    rpt_vw_FactSales = Source{[Schema="rpt",Item="vw_FactSales"]}[Data]
+				in
+				    rpt_vw_FactSales
+

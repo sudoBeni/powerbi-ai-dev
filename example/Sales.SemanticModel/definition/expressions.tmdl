@@ -1,0 +1,6 @@
+expression Server = "myserver.database.windows.net" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3d4e5f60-0001
+
+expression Database = "dwh" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3d4e5f60-0002
+

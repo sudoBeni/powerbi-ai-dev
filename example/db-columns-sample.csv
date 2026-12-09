@@ -1,0 +1,9 @@
+TABLE_SCHEMA,TABLE_NAME,COLUMN_NAME,DATA_TYPE
+rpt,vw_FactSales,OrderId,nvarchar
+rpt,vw_FactSales,OrderDate,date
+rpt,vw_FactSales,CustomerKey,int
+rpt,vw_FactSales,NetAmountCHF,decimal
+rpt,vw_FactSales,StoreId,int
+rpt,vw_DimCustomer,CustomerKey,int
+rpt,vw_DimCustomer,CustomerName,nvarchar
+rpt,vw_DimCustomer,Segment,nvarchar
